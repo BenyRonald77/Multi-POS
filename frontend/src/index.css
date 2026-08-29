@@ -58,6 +58,162 @@
   --z-toast: 500;
 }
 
+/* ─── Light Theme ────────────────────────────────────────────── */
+[data-theme="light"] {
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F0F0F0;
+  --bg-card: #FFFFFF;
+  --bg-surface: #000000;
+  --bg-surface-alt: #F5F5F5;
+  --bg-hover: rgba(0, 0, 0, 0.04);
+
+  --text-primary: #000000;
+  --text-secondary: #444444;
+  --text-muted: #808080;
+  --text-inverse: #FFFFFF;
+
+  --accent-primary: #0000CC;
+  --accent-primary-hover: #0000FF;
+  --accent-success: #008844;
+  --accent-success-bg: rgba(0, 136, 68, 0.1);
+  --accent-warning: #CC9900;
+  --accent-warning-bg: rgba(204, 153, 0, 0.1);
+  --accent-danger: #CC0000;
+  --accent-danger-bg: rgba(204, 0, 0, 0.08);
+
+  --border-color: rgba(0, 0, 0, 0.15);
+  --border-color-hover: rgba(0, 0, 0, 0.3);
+  --border-thick: 2px solid rgba(0, 0, 0, 0.2);
+  --border-harsh: 3px solid #000000;
+}
+
+[data-theme="light"] .sidebar {
+  background: #E8E8E8;
+  border-right-color: rgba(0, 0, 0, 0.2);
+}
+
+[data-theme="light"] .sidebar-logo-icon {
+  border-color: #000000;
+}
+
+[data-theme="light"] .user-avatar {
+  border-color: #000000;
+}
+
+[data-theme="light"] .nav-item.active {
+  background: rgba(0, 0, 204, 0.08);
+  color: #0000CC;
+  border-left-color: #0000CC;
+}
+
+[data-theme="light"] .product-card:hover {
+  border-color: #0000CC;
+  background: rgba(0, 0, 204, 0.03);
+}
+
+[data-theme="light"] .product-card .product-price {
+  color: #0000CC;
+}
+
+[data-theme="light"] .cart-item-subtotal {
+  color: #0000CC;
+}
+
+[data-theme="light"] .stat-icon.purple {
+  background: rgba(0, 0, 204, 0.08);
+  color: #0000CC;
+  border-color: #0000CC;
+}
+[data-theme="light"] .stat-icon.cyan {
+  background: rgba(0, 150, 200, 0.08);
+  color: #0096C8;
+  border-color: #0096C8;
+}
+
+[data-theme="light"] .badge-admin {
+  background: rgba(0, 0, 204, 0.08);
+  color: #0000CC;
+  border-color: #0000CC;
+}
+
+[data-theme="light"] .login-page {
+  background: #FFFFFF;
+}
+
+[data-theme="light"] .login-page::before {
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 49px,
+      rgba(0, 0, 0, 0.04) 49px,
+      rgba(0, 0, 0, 0.04) 50px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 49px,
+      rgba(0, 0, 0, 0.04) 49px,
+      rgba(0, 0, 0, 0.04) 50px
+    );
+}
+
+[data-theme="light"] .login-card {
+  background: #F5F5F5;
+  border-color: rgba(0, 0, 0, 0.2);
+}
+
+[data-theme="light"] .login-logo-icon {
+  border-color: #000000;
+}
+
+[data-theme="light"] .receipt {
+  border-color: #000000;
+}
+
+[data-theme="light"] .modal {
+  background: #F0F0F0;
+  border-color: rgba(0, 0, 0, 0.25);
+}
+
+[data-theme="light"] .toast {
+  background: #F0F0F0;
+}
+
+[data-theme="light"] .loading-spinner {
+  background: linear-gradient(
+    90deg,
+    rgba(0, 0, 0, 0.08) 25%,
+    rgba(0, 0, 0, 0.15) 50%,
+    rgba(0, 0, 0, 0.08) 75%
+  );
+  background-size: 200% 100%;
+}
+
+[data-theme="light"] ::-webkit-scrollbar-track {
+  background: #F0F0F0;
+  border-left-color: rgba(0, 0, 0, 0.1);
+}
+[data-theme="light"] ::-webkit-scrollbar-thumb {
+  background: #AAAAAA;
+}
+[data-theme="light"] ::-webkit-scrollbar-thumb:hover {
+  background: #888888;
+}
+
+[data-theme="light"] .form-input,
+[data-theme="light"] .form-select {
+  background: #FFFFFF;
+}
+
+[data-theme="light"] .cart-qty-btn {
+  background: #FFFFFF;
+}
+
+[data-theme="light"] code {
+  color: #0096C8 !important;
+}
+
 /* ─── Reset & Base ───────────────────────────────────────────── */
 *, *::before, *::after {
   margin: 0;

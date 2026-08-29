@@ -3,6 +3,7 @@ import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { login } from '../api/api';
 import { HiOutlineKey, HiOutlineBriefcase, HiOutlineCash } from 'react-icons/hi';
+import ThemeToggle from '../components/ThemeToggle';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -27,7 +28,11 @@ export default function LoginPage() {
       else if (user.role === 'manager') navigate('/reports');
       else navigate('/pos');
     } catch (err) {
-      setError(err.response?.data?.detail || 'Login gagal. Cek email & password.');
+      if (err.code === 'ERR_NETWORK') {
+        setError('Server tidak dapat dihubungi. Pastikan backend sudah berjalan.');
+      } else {
+        setError(err.response?.data?.detail || 'Login gagal. Cek email & password.');
+      }
     } finally {
       setLoading(false);
     }
@@ -48,7 +53,11 @@ export default function LoginPage() {
       else if (user.role === 'manager') navigate('/reports');
       else navigate('/pos');
     } catch (err) {
-      setError(err.response?.data?.detail || 'Login gagal');
+      if (err.code === 'ERR_NETWORK') {
+        setError('Server tidak dapat dihubungi. Pastikan backend sudah berjalan.');
+      } else {
+        setError(err.response?.data?.detail || 'Login gagal');
+      }
     } finally {
       setLoading(false);
     }
@@ -56,6 +65,11 @@ export default function LoginPage() {
 
   return (
     <div className="login-page">
+      {/* Theme Toggle — top right */}
+      <div style={{ position: 'absolute', top: '20px', right: '20px', zIndex: 10 }}>
+        <ThemeToggle />
+      </div>
+
       <div className="login-card animate-slide-up">
         <div className="login-logo">
           <div className="login-logo-icon">P</div>

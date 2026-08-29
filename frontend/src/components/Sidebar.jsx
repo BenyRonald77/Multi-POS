@@ -1,5 +1,6 @@
 import { NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import ThemeToggle from './ThemeToggle';
 import {
   HiOutlineShoppingCart,
   HiOutlineCube,
@@ -33,10 +34,11 @@ export default function Sidebar() {
       <div className="sidebar-header">
         <div className="sidebar-logo">
           <div className="sidebar-logo-icon">P</div>
-          <div>
+          <div style={{ flex: 1 }}>
             <div className="sidebar-logo-text">POS System</div>
             <div className="sidebar-logo-sub">Multi-Outlet</div>
           </div>
+          <ThemeToggle style={{ width: '32px', height: '32px', fontSize: '1rem' }} />
         </div>
       </div>
 
