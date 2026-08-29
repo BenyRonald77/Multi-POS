@@ -1,4 +1,5 @@
-import { useState, useEffect } from 'react';
+import { HiOutlineCheckCircle, HiOutlineXCircle } from 'react-icons/hi';
+import { useEffect } from 'react';
 
 export default function Toast({ message, type = 'success', onClose, duration = 3000 }) {
   useEffect(() => {
@@ -8,7 +9,9 @@ export default function Toast({ message, type = 'success', onClose, duration = 3
 
   return (
     <div className={`toast ${type}`}>
-      <span>{type === 'success' ? '✅' : '❌'} {message}</span>
+      <span style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+        {type === 'success' ? <HiOutlineCheckCircle /> : <HiOutlineXCircle />} {message}
+      </span>
     </div>
   );
 }

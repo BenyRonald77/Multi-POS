@@ -2,9 +2,10 @@ import { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { getDailyReport, getConsolidatedReport, getOutlets } from '../api/api';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Cell } from 'recharts';
-import { HiOutlineChartBar, HiOutlineCurrencyDollar, HiOutlineShoppingCart, HiOutlineStar } from 'react-icons/hi';
+import { HiOutlineChartBar, HiOutlineCurrencyDollar, HiOutlineShoppingCart, HiOutlineStar, HiOutlineClipboardList, HiOutlineDocumentReport } from 'react-icons/hi';
 
-const CHART_COLORS = ['#6366f1', '#06b6d4', '#10b981', '#f59e0b', '#ef4444'];
+// Brutalist chart colors — stark, system-level
+const CHART_COLORS = ['#0000FF', '#FF0000', '#00CC66', '#FFFF00', '#00C8FF'];
 
 export default function ReportsPage() {
   const { user, isAdmin } = useAuth();
@@ -55,14 +56,14 @@ export default function ReportsPage() {
     if (active && payload?.length) {
       return (
         <div style={{
-          background: 'var(--bg-secondary)',
-          border: '1px solid var(--border-color)',
-          borderRadius: '8px',
+          background: '#111111',
+          border: '2px solid rgba(255,255,255,0.3)',
           padding: '12px',
           fontSize: '0.85rem',
+          fontFamily: "'Courier New', monospace",
         }}>
-          <p style={{ fontWeight: 600, marginBottom: '4px' }}>{label}</p>
-          <p style={{ color: 'var(--accent-success)' }}>{formatRupiah(payload[0].value)}</p>
+          <p style={{ fontWeight: 700, marginBottom: '4px', color: '#FFFFFF' }}>{label}</p>
+          <p style={{ color: '#00CC66' }}>{formatRupiah(payload[0].value)}</p>
         </div>
       );
     }
@@ -94,13 +95,13 @@ export default function ReportsPage() {
             className={`category-tab ${tab === 'consolidated' ? 'active' : ''}`}
             onClick={() => setTab('consolidated')}
           >
-            📊 Konsolidasi (Semua Outlet)
+            <HiOutlineDocumentReport style={{ marginRight: '4px' }} /> Konsolidasi (Semua Outlet)
           </button>
           <button
             className={`category-tab ${tab === 'daily' ? 'active' : ''}`}
             onClick={() => setTab('daily')}
           >
-            📋 Per Outlet
+            <HiOutlineClipboardList style={{ marginRight: '4px' }} /> Per Outlet
           </button>
         </div>
       )}
@@ -155,11 +156,11 @@ export default function ReportsPage() {
               <h3 className="chart-title">Revenue per Outlet</h3>
               <ResponsiveContainer width="100%" height={300}>
                 <BarChart data={consolidatedReport.outlets.map((o) => ({ name: o.outlet_name, revenue: o.total_revenue }))}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
-                  <XAxis dataKey="name" stroke="#64748b" fontSize={12} />
-                  <YAxis stroke="#64748b" fontSize={12} tickFormatter={(v) => `${(v / 1000).toFixed(0)}K`} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.08)" />
+                  <XAxis dataKey="name" stroke="#808080" fontSize={12} fontFamily="'Courier New', monospace" />
+                  <YAxis stroke="#808080" fontSize={12} fontFamily="'Courier New', monospace" tickFormatter={(v) => `${(v / 1000).toFixed(0)}K`} />
                   <Tooltip content={<CustomTooltip />} />
-                  <Bar dataKey="revenue" radius={[8, 8, 0, 0]}>
+                  <Bar dataKey="revenue" radius={[0, 0, 0, 0]}>
                     {consolidatedReport.outlets.map((_, i) => (
                       <Cell key={i} fill={CHART_COLORS[i % CHART_COLORS.length]} />
                     ))}
@@ -180,11 +181,11 @@ export default function ReportsPage() {
                   </span>
                 </div>
                 <div style={{ display: 'flex', gap: '24px', fontSize: '0.9rem', color: 'var(--text-secondary)' }}>
-                  <span>📋 {outlet.total_transactions} transaksi</span>
+                  <span><HiOutlineClipboardList style={{ marginRight: '4px', verticalAlign: 'middle' }} />{outlet.total_transactions} transaksi</span>
                 </div>
                 {outlet.top_products?.length > 0 && (
                   <div style={{ marginTop: '12px' }}>
-                    <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginBottom: '8px' }}>Produk Terlaris:</p>
+                    <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', marginBottom: '8px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>Produk Terlaris:</p>
                     {outlet.top_products.map((tp, i) => (
                       <div key={i} style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.85rem', padding: '4px 0' }}>
                         <span><HiOutlineStar style={{ color: 'var(--accent-warning)', marginRight: '4px' }} />{tp.name}</span>
@@ -222,11 +223,11 @@ export default function ReportsPage() {
               <h3 className="chart-title">Produk Terlaris — {dailyReport.outlet_name}</h3>
               <ResponsiveContainer width="100%" height={250}>
                 <BarChart data={dailyReport.top_products} layout="vertical">
-                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.05)" />
-                  <XAxis type="number" stroke="#64748b" fontSize={12} />
-                  <YAxis dataKey="name" type="category" stroke="#64748b" fontSize={12} width={120} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.08)" />
+                  <XAxis type="number" stroke="#808080" fontSize={12} fontFamily="'Courier New', monospace" />
+                  <YAxis dataKey="name" type="category" stroke="#808080" fontSize={12} fontFamily="'Courier New', monospace" width={120} />
                   <Tooltip content={<CustomTooltip />} />
-                  <Bar dataKey="total_sales" radius={[0, 8, 8, 0]}>
+                  <Bar dataKey="total_sales" radius={[0, 0, 0, 0]}>
                     {dailyReport.top_products.map((_, i) => (
                       <Cell key={i} fill={CHART_COLORS[i % CHART_COLORS.length]} />
                     ))}
@@ -238,14 +239,14 @@ export default function ReportsPage() {
 
           {dailyReport.total_transactions === 0 && (
             <div className="empty-state">
-              <div className="empty-state-icon">📊</div>
+              <div className="empty-state-icon"><HiOutlineChartBar /></div>
               <div className="empty-state-text">Belum ada transaksi pada tanggal {reportDate}</div>
             </div>
           )}
         </>
       ) : (
         <div className="empty-state">
-          <div className="empty-state-icon">📊</div>
+          <div className="empty-state-icon"><HiOutlineChartBar /></div>
           <div className="empty-state-text">Pilih outlet dan tanggal untuk melihat laporan</div>
         </div>
       )}

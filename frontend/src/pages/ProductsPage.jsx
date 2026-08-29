@@ -3,7 +3,7 @@ import { useAuth } from '../context/AuthContext';
 import { getProducts, getCategories, createProduct, updateProduct, deleteProduct, createCategory } from '../api/api';
 import Modal from '../components/Modal';
 import Toast from '../components/Toast';
-import { HiOutlineSearch, HiOutlinePlus, HiOutlinePencil, HiOutlineTrash } from 'react-icons/hi';
+import { HiOutlineSearch, HiOutlinePlus, HiOutlinePencil, HiOutlineTrash, HiOutlineCube } from 'react-icons/hi';
 
 export default function ProductsPage() {
   const { user, isAdmin, isManager, isKasir } = useAuth();
@@ -154,7 +154,7 @@ export default function ProductsPage() {
           <tbody>
             {filtered.map((product) => (
               <tr key={product.id}>
-                <td><code style={{ color: 'var(--accent-secondary)', fontSize: '0.85rem' }}>{product.sku}</code></td>
+                <td><code style={{ color: '#00C8FF', fontSize: '0.85rem' }}>{product.sku}</code></td>
                 <td style={{ fontWeight: 500 }}>{product.name}</td>
                 <td>
                   {product.category_name && (
@@ -180,7 +180,7 @@ export default function ProductsPage() {
         </table>
         {filtered.length === 0 && (
           <div className="empty-state">
-            <div className="empty-state-icon">📦</div>
+            <div className="empty-state-icon"><HiOutlineCube /></div>
             <div className="empty-state-text">Tidak ada produk ditemukan</div>
           </div>
         )}

@@ -3,7 +3,7 @@ import { useAuth } from '../context/AuthContext';
 import { getProducts, getOutletStock, getCategories, getOutlets, createTransaction } from '../api/api';
 import Toast from '../components/Toast';
 import Modal from '../components/Modal';
-import { HiOutlineSearch, HiOutlineShoppingCart, HiOutlineTrash, HiOutlineOfficeBuilding } from 'react-icons/hi';
+import { HiOutlineSearch, HiOutlineShoppingCart, HiOutlineTrash, HiOutlineOfficeBuilding, HiOutlineCube, HiOutlineCash, HiOutlineCreditCard, HiOutlineDeviceMobile } from 'react-icons/hi';
 
 export default function POSPage() {
   const { user, isAdmin } = useAuth();
@@ -139,7 +139,7 @@ export default function POSPage() {
       setLastTransaction({ ...res.data, items: cart });
       setShowReceipt(true);
       setCart([]);
-      setToast({ message: 'Transaksi berhasil! 🎉', type: 'success' });
+      setToast({ message: 'Transaksi berhasil!', type: 'success' });
 
       // Refresh stock
       loadData();
@@ -261,7 +261,7 @@ export default function POSPage() {
 
           {filteredProducts.length === 0 && (
             <div className="empty-state">
-              <div className="empty-state-icon">📦</div>
+              <div className="empty-state-icon"><HiOutlineCube /></div>
               <div className="empty-state-text">Tidak ada produk ditemukan</div>
             </div>
           )}
@@ -270,7 +270,7 @@ export default function POSPage() {
         {/* Right: Cart */}
         <div className="pos-cart">
           <div className="pos-cart-header">
-            <h3 style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '1rem', fontWeight: 600 }}>
+            <h3 style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '1rem', fontWeight: 700, textTransform: 'uppercase' }}>
               <HiOutlineShoppingCart /> Keranjang
               {cart.length > 0 && (
                 <span className="badge badge-admin">{cart.length}</span>
@@ -286,7 +286,7 @@ export default function POSPage() {
           <div className="pos-cart-items">
             {cart.length === 0 ? (
               <div className="empty-state" style={{ padding: '32px 16px' }}>
-                <div className="empty-state-icon">🛒</div>
+                <div className="empty-state-icon"><HiOutlineShoppingCart /></div>
                 <div className="empty-state-text">Keranjang kosong<br />Klik produk untuk menambahkan</div>
               </div>
             ) : (
@@ -297,7 +297,7 @@ export default function POSPage() {
                     <div className="cart-item-price">{formatRupiah(item.price)}</div>
                   </div>
                   <div className="cart-qty-controls">
-                    <button className="cart-qty-btn" onClick={() => updateQty(item.product_id, -1)}>−</button>
+                    <button className="cart-qty-btn" onClick={() => updateQty(item.product_id, -1)}>-</button>
                     <span className="cart-qty-value">{item.qty}</span>
                     <button className="cart-qty-btn" onClick={() => updateQty(item.product_id, 1)}>+</button>
                   </div>
@@ -328,9 +328,9 @@ export default function POSPage() {
                   value={paymentMethod}
                   onChange={(e) => setPaymentMethod(e.target.value)}
                 >
-                  <option value="cash">💵 Cash</option>
-                  <option value="card">💳 Kartu (Dummy)</option>
-                  <option value="qris">📱 QRIS (Dummy)</option>
+                  <option value="cash">CASH</option>
+                  <option value="card">KARTU (Dummy)</option>
+                  <option value="qris">QRIS (Dummy)</option>
                 </select>
               </div>
 
@@ -362,17 +362,17 @@ export default function POSPage() {
           <div className="receipt">
             <div className="receipt-header">
               <div className="receipt-store-name">POS Multi-Outlet</div>
-              <div style={{ fontSize: '0.8rem', color: '#666', marginTop: '4px' }}>
+              <div style={{ fontSize: '0.8rem', color: '#333', marginTop: '4px' }}>
                 {outlets.find((o) => o.id === lastTransaction.outlet_id)?.name || `Outlet #${lastTransaction.outlet_id}`}
               </div>
-              <div style={{ fontSize: '0.75rem', color: '#999', marginTop: '4px' }}>
+              <div style={{ fontSize: '0.75rem', color: '#666', marginTop: '4px' }}>
                 {new Date(lastTransaction.created_at).toLocaleString('id-ID')}
               </div>
             </div>
 
             <hr className="receipt-divider" />
 
-            <div style={{ fontSize: '0.8rem', color: '#666', marginBottom: '8px' }}>
+            <div style={{ fontSize: '0.8rem', color: '#333', marginBottom: '8px' }}>
               No. Transaksi: #{lastTransaction.id}<br />
               Kasir: {lastTransaction.cashier_name || user?.name}
             </div>
@@ -384,7 +384,7 @@ export default function POSPage() {
                 <div className="receipt-item" key={i}>
                   <div>
                     <div>{item.name}</div>
-                    <div style={{ fontSize: '0.75rem', color: '#999' }}>
+                    <div style={{ fontSize: '0.75rem', color: '#666' }}>
                       {item.qty} x {formatRupiah(item.price || item.price_at_transaction)}
                     </div>
                   </div>

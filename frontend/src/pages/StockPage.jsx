@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
 import { getOutletStock, getOutlets, updateStock } from '../api/api';
 import Toast from '../components/Toast';
-import { HiOutlineArchive } from 'react-icons/hi';
+import { HiOutlineArchive, HiOutlineCube } from 'react-icons/hi';
 
 export default function StockPage() {
   const { user, isAdmin, isKasir } = useAuth();
@@ -59,9 +59,9 @@ export default function StockPage() {
   };
 
   const getStockBadge = (qty) => {
-    if (qty <= 0) return <span className="badge" style={{ background: 'var(--accent-danger-bg)', color: 'var(--accent-danger)' }}>Habis</span>;
-    if (qty <= 10) return <span className="badge" style={{ background: 'var(--accent-warning-bg)', color: 'var(--accent-warning)' }}>Rendah</span>;
-    return <span className="badge" style={{ background: 'var(--accent-success-bg)', color: 'var(--accent-success)' }}>Tersedia</span>;
+    if (qty <= 0) return <span className="badge" style={{ background: 'var(--accent-danger-bg)', color: 'var(--accent-danger)', borderColor: 'var(--accent-danger)' }}>Habis</span>;
+    if (qty <= 10) return <span className="badge" style={{ background: 'var(--accent-warning-bg)', color: 'var(--accent-warning)', borderColor: 'var(--accent-warning)' }}>Rendah</span>;
+    return <span className="badge" style={{ background: 'var(--accent-success-bg)', color: 'var(--accent-success)', borderColor: 'var(--accent-success)' }}>Tersedia</span>;
   };
 
   return (
@@ -106,7 +106,7 @@ export default function StockPage() {
             <tbody>
               {stock.map((s) => (
                 <tr key={s.id}>
-                  <td><code style={{ color: 'var(--accent-secondary)', fontSize: '0.85rem' }}>{s.product_sku}</code></td>
+                  <td><code style={{ color: '#00C8FF', fontSize: '0.85rem' }}>{s.product_sku}</code></td>
                   <td style={{ fontWeight: 500 }}>{s.product_name}</td>
                   <td>
                     {editingStock === s.product_id ? (
@@ -119,7 +119,7 @@ export default function StockPage() {
                         autoFocus
                       />
                     ) : (
-                      <span style={{ fontWeight: 600, fontSize: '1.1rem' }}>{s.quantity}</span>
+                      <span style={{ fontWeight: 700, fontSize: '1.1rem' }}>{s.quantity}</span>
                     )}
                   </td>
                   <td>{getStockBadge(s.quantity)}</td>
@@ -143,7 +143,7 @@ export default function StockPage() {
           </table>
           {stock.length === 0 && (
             <div className="empty-state">
-              <div className="empty-state-icon">📦</div>
+              <div className="empty-state-icon"><HiOutlineCube /></div>
               <div className="empty-state-text">Belum ada stok untuk outlet ini</div>
             </div>
           )}

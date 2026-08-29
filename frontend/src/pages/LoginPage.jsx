@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { login } from '../api/api';
+import { HiOutlineKey, HiOutlineBriefcase, HiOutlineCash } from 'react-icons/hi';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -82,7 +83,7 @@ export default function LoginPage() {
             <input
               type="password"
               className="form-input"
-              placeholder="••••••••"
+              placeholder="--------"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
@@ -99,8 +100,8 @@ export default function LoginPage() {
           </button>
         </form>
 
-        <div style={{ marginTop: '24px', paddingTop: '24px', borderTop: '1px solid var(--border-color)' }}>
-          <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginBottom: '12px', textAlign: 'center' }}>
+        <div style={{ marginTop: '24px', paddingTop: '24px', borderTop: '2px solid var(--border-color)' }}>
+          <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)', marginBottom: '12px', textAlign: 'center', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
             Demo Quick Login
           </p>
           <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap' }}>
@@ -110,7 +111,7 @@ export default function LoginPage() {
               onClick={() => quickLogin('admin@pos.com')}
               disabled={loading}
             >
-              🔑 Admin
+              <HiOutlineKey /> Admin
             </button>
             <button
               className="btn btn-ghost btn-sm"
@@ -118,7 +119,7 @@ export default function LoginPage() {
               onClick={() => quickLogin('manager.jkt@pos.com')}
               disabled={loading}
             >
-              👔 Manager
+              <HiOutlineBriefcase /> Manager
             </button>
             <button
               className="btn btn-ghost btn-sm"
@@ -126,7 +127,7 @@ export default function LoginPage() {
               onClick={() => quickLogin('kasir.jkt@pos.com')}
               disabled={loading}
             >
-              💰 Kasir
+              <HiOutlineCash /> Kasir
             </button>
           </div>
         </div>
